@@ -2,13 +2,20 @@
 title: Markdown editors
 description: Markdown and plain-text editors for macOS, from distraction-free writing apps to full knowledge bases.
 created: 2020-10-12
-updated: 2026-10-27
+updated: 2026-11-27
 _width: normal
 ---
 Markdown-focused writing and note apps for macOS.
 
 ### 🆕 New and noteworthy
 
+- **[Lotus](https://saraswati.ai/)** — free native Markdown reader and editor by Saraswati (macOS 12+, Apple Silicon), with folder workspaces, rich-text and raw Markdown modes, editable frontmatter chips, full-text search, a live outline, inline Mermaid diagrams, and side-by-side diffs; supports Marp slide decks with fullscreen presentation and PDF export; keeps plain `.md` files locally, requires no account, and includes signed, notarized builds with automatic updates
+- **[Markpane](https://markpane.com/)** — native macOS Markdown workspace (macOS 14+) for existing local folders, with editing, preview, search, and Smart Views built from YAML frontmatter; free tier includes two saved views per workspace, while a one-time Pro unlock adds unlimited views, Kanban boards, bulk frontmatter edits, and CLI-generated multi-file Agent Briefs; no account, telemetry, or document uploads (checked 2026-11-27)
+- **[Abyss](https://abyss.md/)** — free native Markdown editor for Mac (macOS 15+, Apple Silicon), iPhone and iPad (iOS/iPadOS 18+); styles source directly without a preview pane, with local files, iCloud Drive sync, wikilinks, workspace search, JSON Canvas boards, focus sessions, and PDF/HTML/RTF/DOCX export on Mac; optional encrypted workspaces use an Abyss-only container; no account or telemetry
+- **[VoidMD](https://md.voidcommander.com/)** — free native AppKit Markdown editor (macOS 14+) from the VoidCommander team; opens local folders with source, preview, or side-by-side views, syntax highlighting, line numbers, local Mermaid and TeX rendering, autosave, per-tab undo history, and a formatting toolbar; no account required
+- **[Edmund](https://edmund.md/)** — free, open-source (Apache 2.0) native macOS Markdown editor (beta, macOS 14+) for plain files, with inline live preview, GitHub Flavored Markdown, Obsidian-style syntax, Mermaid diagrams, math, PDF export, and Quick Look integration; works locally and offline with no diagnostics
+- **[Marklet](https://getmarklet.com/)** — native macOS editor (macOS 14+, Intel and Apple Silicon) for plain Markdown files; hides syntax away from the caret, with editable tables, code highlighting, LaTeX math, callouts, wikilinks, outline navigation, and native tabs; Mermaid and dedicated HTML export are not yet supported. Direct download is free until September 2027, with a permanent free licence for Macs activated before then; App Store version costs $2.99 (checked 2026-11-27)
+- **[Markout](https://github.com/maxmilian/markout)** — free, open-source (MIT) native macOS Markdown editor inspired by MacDown (macOS 14+, Apple Silicon recommended); split editor and live preview with synchronized scrolling, GitHub Flavored Markdown, code highlighting, KaTeX math, Mermaid diagrams, YAML frontmatter, outline navigation, and HTML/PDF export; rendering works fully offline; available via Homebrew as `maxmilian/tap/markout`
 - **[Lettera](https://lettera.md/)** — native macOS Markdown editor (beta) from Shiny Frog (the team behind [Bear](https://bear.app/)); single-file and folder-workspace modes, live rendering with tables, inline images, checkboxes, code blocks and LaTeX/MathJax, table-of-contents navigation, multi-tab editing, and export to PDF, PNG, ePub, HTML, RTF and plain text
 - **[Cogito](https://cogito.md/)** — native macOS Markdown editor (free beta, requires macOS Tahoe 26+) with wiki links, `!`[[embeds]], synced source/preview scrolling, Quick Open (⌘P), multi-tab support, and syntax highlighting for 20+ languages; stores plain files on disk with no proprietary database
 - **[Tolaria](https://tolaria.md/)** — free, [open-source](https://github.com/refactoringhq/tolaria) Markdown note app for macOS with block-based editing, wikilinks, built-in Git client, and native Claude Code integration via MCP server; no account required
@@ -43,8 +50,9 @@ Markdown-focused writing and note apps for macOS.
 
 ### 👀 Viewers
 
-Read-only Markdown apps focused on rendering rather than authoring.
+Markdown apps focused on reading and rendering; some offer optional paid editing.
 
+- **[Glance](https://glance.md/)** — native Markdown viewer (macOS 14+, Apple Silicon) with free reading, folder browsing, Finder Quick Look, Mermaid diagrams, LaTeX math, code highlighting, and zoom; Pro adds inline editing, editable tables and diagrams, and side-by-side source. Editing has a 14-day trial, then a $9.99 one-time licence for up to three Macs with one year of updates (checked 2026-11-27)
 - **[MacMD Viewer](https://macmdviewer.com/)** — read-only `.md` reader for macOS 14+ (Apple Silicon and Intel); Mermaid diagrams, syntax highlighting, document outline, 12 themes, zoom to 300%, live reload on save, Finder Quick Look previews and PDF export; sandboxed, works offline, paid one-time licence, also on [Setapp](https://setapp.com/apps/macmd-viewer)
 - **[Markdown Preview](https://markdownpreview.app/)** — native, open-source (MIT) macOS reader for `.md` files (macOS 15+); document outline sidebar, Quick Look extension for Finder, Spotlight preview, hand-off to external editors (VS Code, Cursor, Zed, Sublime); no account or setup
 

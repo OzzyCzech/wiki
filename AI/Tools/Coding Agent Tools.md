@@ -19,7 +19,7 @@ Prostředí pro práci s více AI coding agenty: paralelní úkoly, přehled o j
 brew install --cask stablyai/orca/orca
 ```
 
-[Dokumentace](https://api.onorca.dev/docs) · ověřeno 2026-12-03.
+[Dokumentace](https://api.onorca.dev/docs)
 
 ## T3 Code
 
@@ -34,7 +34,7 @@ npx t3@latest                # vyzkoušení bez instalace
 brew install --cask t3-code  # macOS
 ```
 
-Před spuštěním musí být alespoň jeden agent nainstalovaný a přihlášený. Ověřeno 2026-12-03.
+Před spuštěním musí být alespoň jeden agent nainstalovaný a přihlášený.
 
 ## Herdr
 
@@ -44,7 +44,7 @@ Před spuštěním musí být alespoň jeden agent nainstalovaný a přihlášen
 - **Koordinace:** stav pracuje / hotovo / čeká na vstup u agentů s protokolem OSC 7501. Přes CLI `hc` mohou agenti spouštět pomocníky, posílat jim zadání a přijímat výsledky.
 - **Dostupnost:** macOS na Apple silicon, Windows a Linux, mobilní aplikace pro iOS a Android; vzdálené stroje přes SSH. Open source (Apache-2.0).
 
-Původní [Herdr TUI](https://herdr.dev/tui) zůstává samostatným programem s vlastním serverem; sessions s desktopovou aplikací nesdílí. Ověřeno 2026-12-03.
+Původní [Herdr TUI](https://herdr.dev/tui) zůstává samostatným programem s vlastním serverem; sessions s desktopovou aplikací nesdílí.
 
 ## cmux
 
@@ -58,8 +58,6 @@ Původní [Herdr TUI](https://herdr.dev/tui) zůstává samostatným programem s
 brew install --cask cmux
 ```
 
-Ověřeno 2026-12-03.
-
 ## Rex
 
 [Rex](https://www.superlogical.com/rex/docs/installation) je terminálový multiplexer s odděleným serverem a klienty pro přístup k agentům z více zařízení.
@@ -68,7 +66,7 @@ Ověřeno 2026-12-03.
 - **Ovládání agentem:** CLI `rex`, serverové API a Lua skripty umožňují otevírat taby, dělit panely, zadávat příkazy a číst výstupy. Integrace se nastavuje přes `rex skill setup`.
 - **Dostupnost:** beta; macOS klient a servery pro Linux, FreeBSD a Windows jsou dostupné testerům, iOS a Windows klient vyžadují zařazení do testování. Vzdálený přístup přes SSH či Tailscale.
 
-[Integrace agentů](https://www.superlogical.com/rex/docs/automate/agent-skill) · [obnova sessions](https://www.superlogical.com/rex/docs/features/session-restore) · [vzdálený přístup](https://www.superlogical.com/rex/docs/linux/remote-access) · ověřeno 2026-12-03.
+[Integrace agentů](https://www.superlogical.com/rex/docs/automate/agent-skill) · [obnova sessions](https://www.superlogical.com/rex/docs/features/session-restore) · [vzdálený přístup](https://www.superlogical.com/rex/docs/linux/remote-access)
 
 ## Další nástroje
 

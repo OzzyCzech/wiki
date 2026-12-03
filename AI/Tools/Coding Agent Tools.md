@@ -1,81 +1,87 @@
 ---
 title: Coding Agent Tools
-description: Přehled nástrojů pro správu a orchestraci AI coding agentů — paralelní běh, izolace worktrees, multi-agent workflows.
+description: Přehled prostředí pro AI coding agenty se zaměřením na Orca, T3 Code, Herdr, cmux a Rex.
 created: 2026-04-06
-updated: 2026-10-20
+updated: 2026-12-03
 ---
 
-Nástroje pro orchestraci AI coding agentů umožňují spouštět více agentů paralelně v izolovaných prostředích (Docker, Git worktrees), přepínat mezi nimi a reviewovat výstupy. Liší se platformou, licenčním modelem a podporovanými agenty.
+Prostředí pro práci s více AI coding agenty: paralelní úkoly, přehled o jejich stavu a kontrola změn. Některá přidělují úkolům samostatné Git worktrees, jiná se soustředí na terminály a vzdálené sessions. Worktree odděluje pracovní kopie kódu; samo o sobě není bezpečnostní sandbox.
 
-- **[Herdr](https://herdr.dev/)** — runtime, na kterém coding agenti běží: jediná Rust binárka bez Electronu, spouštěná v terminálu, který už používáš. Architektura je server a klienti — server vlastní panely a stav procesů, klientů se může připojit víc najednou a každý si drží vlastní workspace a tab. Hierarchie je [session → workspace → tab → pane](https://herdr.dev/docs/concepts/); agent se v panelu rozpozná automaticky a jeho stav je `working`, `blocked`, `done`, `idle` nebo `unknown`, takže je na první pohled vidět, který čeká na odpověď. Odpojení (`ctrl+b q`) ani výpadek SSH terminály nezabije; po restartu serveru nebo stroje se obnoví uložené rozložení a u podporovaných agentů i session, ale [původní procesy nepřežijí](https://github.com/herdrdev/herdr). Agenti ovládají Herdr sami přes CLI a socket API — umí zakládat panely, posílat si navzájem prompty a čekat, až je jiný agent skutečně zablokovaný. Lokální i uložené SSH stroje se slévají do jednoho seznamu agentů, ovládání jde tmux-style prefixem i myší, panely a workflow rozšiřují pluginy. Apache-2.0 (ověřeno 2026-10-20).
+## Orca
 
-  ```bash
-  brew install herdr
-  ```
+[Orca](https://www.onorca.dev/) spojuje agenty, terminály, Git a prohlížeč do jednoho vývojového prostředí.
 
+- **Paralelní práce:** každý úkol má vlastní Git worktree; stejný problém lze zadat více agentům a porovnat výsledky. Funguje s Claude Code, Codexem i dalšími CLI agenty a jejich stávajícími předplatnými.
+- **Kontrola výstupu:** diffy s komentáři pro agenta, vestavěný prohlížeč a režim pro výběr UI prvku včetně HTML a stylů. CLI umožňuje agentům řídit prostředí, prohlížeč i desktopové aplikace a plánovat automatizace.
+- **Dostupnost:** macOS, Windows a Linux; vzdálený běh přes SSH či vlastní server, mobilní doprovod pro iOS a Android. Zdarma, open source (MIT).
 
-- **[cmux](https://cmux.com/)** — nativní macOS terminál (Swift + AppKit) pro paralelní běh agentů: vertikální taby s git branchí, pracovním adresářem a porty, split panely, notifikační kroužky u procesů čekajících na pozornost, skriptovatelný vestavěný browser a CLI/socket API. Funguje s libovolným agentem spustitelným z terminálu (Claude Code, Codex, OpenCode, Gemini CLI). Postavený na libghostty jako knihovně, nikoli jako fork Ghostty; open source (GPL), iOS companion app v betě.
+```bash
+brew install --cask stablyai/orca/orca
+```
 
-  ```bash
-  brew install --cask cmux
-  ```
+[Dokumentace](https://api.onorca.dev/docs) · ověřeno 2026-12-03.
 
+## T3 Code
 
-- **[Orca](https://onorca.dev/)** — agent development environment pro paralelní běh přes 30 agentů (Claude Code, Codex, Cursor, Copilot, Grok, OpenCode, Amp, Devin, Pi, Hermes Agent, goose, Cline, Kimi, Qwen Code a další; funguje s libovolným CLI agentem), každý ve vlastním izolovaném Git worktree. Jeden prompt umí rozeslat několika agentům najednou, porovnat výsledky a zamergovat ten nejlepší. Terminály s WebGL renderováním, neomezeným dělením panelů a scrollbackem, který přežije restart; vestavěný Chromium s design mode, kde kliknutí na UI prvek pošle agentovi jeho HTML, CSS a oříznutý screenshot; nativní integrace GitHubu a Linearu, inline anotace diffů posílané zpět agentovi a vlastní CLI, kterým agent řídí prostředí (`orca worktree create`, `snapshot`, `click`, `fill`). [Computer Use](https://www.onorca.dev/docs/cli/computer-use) přes `orca computer` nechá agenta ovládat i nativní desktopové aplikace přes accessibility stromy a screenshoty — zatím beta, na macOS vyžaduje oprávnění Accessibility a Screen Recording. Dále sledování spotřeby a resetů rate limitů u Claude a Codexu s přepínáním účtů bez nového přihlašování, quick open napříč worktrees, soubory, agenty a kontextem repozitáře, a notifikace včetně příznaku nepřečteno. Desktop pro macOS (ARM i Intel), Windows a Linux, companion aplikace pro iOS a Android, plus režim remote worktrees přes SSH s automatickým reconnectem a port forwardingem. Sbírá anonymní telemetrii, [vypnout jde](https://www.onorca.dev/docs/telemetry). Open source (MIT), zdroják na [GitHubu](https://github.com/stablyai/orca) (ověřeno 2026-10-20).
+[T3 Code](https://github.com/pingdotgg/t3code) nabízí společné chatové rozhraní pro lokálně i vzdáleně běžící agenty.
 
-  ```bash
-  brew install --cask stablyai/orca/orca
-  ```
+- **Agenti:** Claude Code, Codex, Cursor, OpenCode, Grok Build a další včetně agentů přes ACP. Využívá již přihlášené agenty; v průběhu vlákna lze změnit model nebo předat úkol jinému agentovi.
+- **Práce s kódem:** samostatný worktree pro vlákno, prohlížení diffů, commit, push a vytvoření pull requestu přímo z aplikace.
+- **Dostupnost:** desktop pro macOS, Windows a Linux, web, iOS a Android se stejnými vlákny. Připojení přes lokální síť, Tailscale nebo T3 Connect. Open source (MIT).
 
+```bash
+npx t3@latest                # vyzkoušení bez instalace
+brew install --cask t3-code  # macOS
+```
 
-- **[Paseo](https://paseo.sh/)** — open-source control plane pro coding agenty, který sjednocuje Claude Code, Codex, OpenCode, Pi, Cursor a další providery v desktopové, mobilní a webové aplikaci. Agenti běží lokálně nebo na vzdáleném stroji s vlastními přihlašovacími údaji; přístup zvenčí lze řešit end-to-end šifrovaným relayem, lokální sítí nebo vlastním tunelem. Podporuje izolované Git worktrees, plánované úlohy, spolupráci v týmu a automatizaci přes MCP, CLI či TypeScript SDK. Apache-2.0.
+Před spuštěním musí být alespoň jeden agent nainstalovaný a přihlášený. Ověřeno 2026-12-03.
 
+## Herdr
 
-- **[Superset](https://superset.sh/)** — desktop app pro paralelní spouštění agentů (Claude, Codex, Cursor, OpenCode, Gemini, Grok CLI a další) v izolovaných Git worktrees. Umí naplánované automatizace typu issue triage nebo aktualizace závislostí, běh workspace na vzdáleném stroji přes SSH, CLI a SDK pro skriptování a otevření worktree ve VS Code, Cursoru, Xcode, JetBrains IDE nebo terminálu. Kód a session zůstávají lokálně, cloud sync se týká jen metadat účtu. Zdrojový kód na GitHubu pod Elastic License 2.0 (ELv2).
+[Herdr](https://herdr.dev/) je přizpůsobitelné prostředí pro terminálové agenty; rozložení, ovládání i funkce lze měnit pomocí agenta.
 
-  ```bash
-  brew install superset-sh/tap/superset
-  ```
+- **Běh na pozadí:** terminály vlastní server `herdr-core`, takže zavření aplikace práci nepřeruší. Po restartu serveru či stroje se obnoví panely a adresáře, ale agenti se automaticky znovu nespustí.
+- **Koordinace:** stav pracuje / hotovo / čeká na vstup u agentů s protokolem OSC 7501. Přes CLI `hc` mohou agenti spouštět pomocníky, posílat jim zadání a přijímat výsledky.
+- **Dostupnost:** macOS na Apple silicon, Windows a Linux, mobilní aplikace pro iOS a Android; vzdálené stroje přes SSH. Open source (Apache-2.0).
 
+Původní [Herdr TUI](https://herdr.dev/tui) zůstává samostatným programem s vlastním serverem; sessions s desktopovou aplikací nesdílí. Ověřeno 2026-12-03.
 
-- **[goose](https://goose-docs.ai/)** — open source lokální AI agent v Rustu pro engineering úkoly, dříve projekt Blocku, dnes vedený pod [Agentic AI Foundation](https://goose-docs.ai/) při Linux Foundation (Apache-2.0, vendor-neutral). Běží jako desktop app, CLI i API, rozšiřitelný přes 70+ MCP rozšíření a funguje s 15+ providery LLM (Anthropic, OpenAI, Google, Ollama, OpenRouter, Azure, Bedrock). Subagenti umí odbavovat úlohy paralelně — code review, research, zpracování souborů.
+## cmux
 
+[cmux](https://cmux.com/) je nativní terminál pro macOS ve Swiftu a AppKitu, s vykreslováním přes libghostty.
 
-- **[T3 Code](https://github.com/pingdotgg/t3code)** — minimální control surface pro coding agenty na mobilu, webu i desktopu; podporuje Codex, Claude Code, Cursor, Grok Build, OpenCode a Google Antigravity. Open source (MIT), stále v rané fázi.
+- **Přehled:** vertikální taby zobrazují větev, adresář a porty; panely a notifikace upozorňují na agenty čekající na vstup. Spustí libovolného terminálového agenta.
+- **Automatizace:** CLI a socket API pro panely, čtení terminálu i ovládání vestavěného prohlížeče. Podporuje zobrazení týmů agentů v samostatných panelech a vzdálené workspaces přes SSH.
+- **Dostupnost:** zdarma, open source (GPL). Obnovuje rozložení a historii terminálů; iOS doprovod je v betě s předběžným přístupem přes cmux Pro.
 
-  ```bash
-  npx t3@latest                  # vyzkoušení bez instalace
-  brew install --cask t3-code    # macOS
-  winget install T3Tools.T3Code  # Windows
-  yay -S t3code-bin              # Arch Linux
-  ```
+```bash
+brew install --cask cmux
+```
 
-  Před použitím je potřeba autentizovat příslušného agenta, například [Codex CLI](https://github.com/openai/codex) nebo Claude Code.
+Ověřeno 2026-12-03.
 
-## Others
+## Rex
 
-Nástroje s menším záběrem, v rané fázi vývoje nebo uzavřené a svázané s jednou platformou.
+[Rex](https://www.superlogical.com/rex/docs/installation) je terminálový multiplexer s odděleným serverem a klienty pro přístup k agentům z více zařízení.
 
-- **[Graftty](https://github.com/btucker/graftty)** — terminálový multiplexer pro macOS (MIT) na libghostty, který sdružuje persistentní sessions podle Git worktree; volitelný režim Agent Teams přidává instrukce pro worktrees a zprávy mezi agenty (ověřeno 2026-10-08).
+- **Trvalé sessions:** zavření klienta nezastaví procesy na serveru. Po restartu serveru obnoví rozložení; pokračování konkrétního programu závisí na podpoře a pravidlech obnovy, například u Claude Code.
+- **Ovládání agentem:** CLI `rex`, serverové API a Lua skripty umožňují otevírat taby, dělit panely, zadávat příkazy a číst výstupy. Integrace se nastavuje přes `rex skill setup`.
+- **Dostupnost:** beta; macOS klient a servery pro Linux, FreeBSD a Windows jsou dostupné testerům, iOS a Windows klient vyžadují zařazení do testování. Vzdálený přístup přes SSH či Tailscale.
 
-- **[Vertical Tabs](https://verticaltabs.com/)** — terminálové prostředí pro macOS s projektovými workspaces, vertikálními taby a vestavěným Git GUI včetně worktrees; verze pro Windows a Linux jsou plánované (ověřeno 2026-10-08).
+[Integrace agentů](https://www.superlogical.com/rex/docs/automate/agent-skill) · [obnova sessions](https://www.superlogical.com/rex/docs/features/session-restore) · [vzdálený přístup](https://www.superlogical.com/rex/docs/linux/remote-access) · ověřeno 2026-12-03.
 
-- **[Wortel](https://wortel.sh/)** — nativní macOS terminál (Swift + AppKit) na libghostty s pojmenovanými sessions, samostatným worktree pro každou branch a vestavěnými diffy; zdarma pro macOS 14+ (ověřeno 2026-10-08).
+## Další nástroje
 
-- **[Nimbalyst](https://nimbalyst.com/)** — vizuální workspace, kde se výstup agenta edituje přímo ve WYSIWYG editorech pro Markdown, mockupy, Mermaid nebo Excalidraw a změny se přijímají jako red/green diff ve vyrenderovaném dokumentu; MIT, zdroják na [GitHubu](https://github.com/nimbalyst/nimbalyst) (ověřeno 2026-10-20).
-
-- **[MonoCode](https://www.usemono.dev/)** — desktopové GUI pro Claude Code, Codex, Cursor a další, se sessions v tabech a společným composerem; využívá už nainstalované agenty a jejich předplatné, projekt je v rané fázi. MIT, zdroják na [GitHubu](https://github.com/hardbeat920/monocode) (ověřeno 2026-10-01).
-
-- **[Harness](https://www.autonomous.ai/harness-app)** — nativní command center od Autonomous pro 14+ agentů napříč laptopem, domácím serverem i cloudem bez nastavování SSH či VPN, spojené end-to-end šifrovaně přes WebRTC; open source jako [openharness](https://github.com/autonomous-ai/openharness) (MIT).
-
-- **[Agentation](https://www.agentation.com/)** — spíš než orchestrátor je to generátor kontextu: anotuje UI prvky a posílá agentovi CSS selektory, cesty k souborům, hierarchii komponent a computed styles, buď zkopírované, nebo v reálném čase přes MCP.
-
-- **[JetBrains Air](https://air.dev/)** — standalone agentic vývojové prostředí od JetBrains v public preview; paralelní ACP-kompatibilní agenti běží v lokálním workspace, v Git worktree na vlastní branchi, nebo v izolovaném Docker kontejneru pro nedůvěryhodný kód. macOS, Linux i Windows.
-
-- **[Emdash](https://emdash.com/)** — open source agentic development environment (Apache-2.0, YC W26) pro paralelní běh 25+ agentů, každý úkol v izolovaném Git worktree, s vestavěným code review a prohlížečem pro náhled aplikace; macOS, Windows i Linux.
-
-- **[Conductor](https://www.conductor.build/)** — placená closed source Mac app pro orchestraci Claude Code, Codexu a Cursoru současně v izolovaných pracovních prostorech, s review a mergem změn.
-
-## Sources
-
-- [generalaction/emdash (GitHub)](https://github.com/generalaction/emdash) — licence (Apache-2.0) a popis projektu Emdash (accessed 2026-09-18)
+- **[Paseo](https://paseo.sh/)** — společné desktopové, webové a mobilní rozhraní pro coding agenty.
+- **[Superset](https://superset.sh/)** — paralelní agenti v Git worktrees, vzdálené workspaces a automatizace.
+- **[goose](https://goose-docs.ai/)** — lokální agent s CLI, desktopem a rozšířeními přes MCP.
+- **[Graftty](https://github.com/btucker/graftty)** — macOS multiplexer se sessions podle Git worktree.
+- **[Vertical Tabs](https://verticaltabs.com/)** — terminálové workspaces s vertikálními taby a Git GUI.
+- **[Wortel](https://wortel.sh/)** — macOS terminál s worktrees a vestavěnými diffy.
+- **[Nimbalyst](https://nimbalyst.com/)** — vizuální editace a kontrola výstupů agentů.
+- **[MonoCode](https://www.usemono.dev/)** — desktopové GUI pro více CLI agentů.
+- **[Harness](https://www.autonomous.ai/harness-app)** — správa agentů napříč lokálními a vzdálenými stroji.
+- **[Agentation](https://www.agentation.com/)** — anotace UI prvků a předávání kontextu agentům.
+- **[JetBrains Air](https://air.dev/)** — vývojové prostředí pro paralelní ACP agenty.
+- **[Emdash](https://emdash.com/)** — paralelní úkoly v worktrees s kontrolou změn a náhledem aplikace.
+- **[Conductor](https://www.conductor.build/)** — Mac aplikace pro agenty v oddělených pracovních prostorech.

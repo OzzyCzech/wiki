@@ -2,7 +2,7 @@
 title: Coding Agent Tools
 description: Přehled prostředí pro AI coding agenty se zaměřením na Orca, T3 Code, Herdr, cmux a Rex.
 created: 2026-04-06
-updated: 2026-12-03
+updated: 2026-12-18
 ---
 
 Prostředí pro práci s více AI coding agenty: paralelní úkoly, přehled o jejich stavu a kontrola změn. Některá přidělují úkolům samostatné Git worktrees, jiná se soustředí na terminály a vzdálené sessions. Worktree odděluje pracovní kopie kódu; samo o sobě není bezpečnostní sandbox.
@@ -64,7 +64,7 @@ brew install --cask cmux
 
 - **Trvalé sessions:** zavření klienta nezastaví procesy na serveru. Po restartu serveru obnoví rozložení; pokračování konkrétního programu závisí na podpoře a pravidlech obnovy, například u Claude Code.
 - **Ovládání agentem:** CLI `rex`, serverové API a Lua skripty umožňují otevírat taby, dělit panely, zadávat příkazy a číst výstupy. Integrace se nastavuje přes `rex skill setup`.
-- **Dostupnost:** beta; macOS klient a servery pro Linux, FreeBSD a Windows jsou dostupné testerům, iOS a Windows klient vyžadují zařazení do testování. Vzdálený přístup přes SSH či Tailscale.
+- **Dostupnost:** od 3. prosince 2026 otevřený všem bez waitlistu a účtu, zdarma. macOS klient (macOS 15+), iOS aplikace v App Store, servery pro Linux a FreeBSD; Windows klient je v alfě na pozvánku. Vzdálený přístup přes SSH či Tailscale.
 
 [Integrace agentů](https://www.superlogical.com/rex/docs/automate/agent-skill) · [obnova sessions](https://www.superlogical.com/rex/docs/features/session-restore) · [vzdálený přístup](https://www.superlogical.com/rex/docs/linux/remote-access)
 

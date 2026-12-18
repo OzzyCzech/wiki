@@ -2,13 +2,14 @@
 title: Terminals
 description: Terminal emulators for macOS — general-purpose GPU-accelerated apps and newer workspaces built around projects and AI agents.
 created: 2026-04-01
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 Terminal emulators for macOS, split into two groups: general-purpose emulators, and the newer wave of workspaces that organize shells by project and are built for running several CLI agents side by side. Most of the general-purpose ones install via `brew install --cask <name>`.
 
 ## Agent and project workspaces
 
+- **[Rex](https://superlogical.com/rex)** — terminal and multiplexer from Superlogical, the team behind Ghostty, built on libghostty. Sessions run on a local or remote Rex Server (SSH, Tailscale, Unix sockets) and keep running after the app disconnects; after a server update or reboot, programs restart via commands they register with Rex. Agents such as Claude Code and Codex report working, waiting or done status on tabs, and the `rex` CLI with Lua scripting lets them open tabs, split panes, send input and read output on any connected host. Shared clipboard across machines, port forwarding to remote dev servers and an iPhone/iPad app. Free with no account or telemetry, open to everyone since 3 December 2026; macOS 15+ app as a direct download, servers for Linux and FreeBSD, Windows in alpha (verified 2026-12-18)
 - **[Graftty](https://github.com/btucker/graftty)** — open-source (MIT) macOS terminal multiplexer built on libghostty and zmx, organizing persistent sessions by Git worktree with a separate split layout for each. CLI controls the UI; optional Agent Teams integrates Codex and Claude with per-worktree instructions, messaging and PR/CI events. Remote Mac access works over LAN or Tailscale. Install with `brew tap btucker/graftty` then `brew install --cask graftty` (verified 2026-10-08)
 - **[Vertical Tabs](https://verticaltabs.com/)** — macOS terminal workspace for Claude Code, Codex, Gemini CLI, GitHub Copilot and other terminal processes; project workspaces, vertical tabs, quick switching via Cmd+K, and status indicators for agents running, waiting for permission or ready for review. Built-in Git GUI supports staging, diffs, commits, pushes and Git worktrees. Windows and Linux versions are planned (verified 2026-10-08)
 - **[Wortel](https://wortel.sh/)** — native macOS terminal in Swift and AppKit built on libghostty, with named persistent sessions, a separate Git worktree per branch, built-in diffs, history and file browsing, and notifications when background agents become idle. Shells run in a separate process and keep working after the app closes; supports terminal-based agents such as Claude Code, Codex and Aider. Free for macOS 14+, with fixed bundled settings except for font size (verified 2026-10-08)
@@ -21,7 +22,7 @@ Terminal emulators for macOS, split into two groups: general-purpose emulators, 
 ## General-purpose emulators
 
 - **[Kaku](https://kaku.fun/)** — macOS terminal with Metal-accelerated rendering, tabs and split panes, preconfigured fonts, themes and shell integration; supports WezTerm-style Lua configuration and optional AI chat using your own Codex connection or API provider. Open source (MIT), no account required — `brew install --cask kaku` (verified 2026-11-27)
-- **[Ghostty](https://ghostty.org/)** — GPU-accelerated terminal in Zig with platform-native UI, ligatures and image protocol support; macOS 13+ as a universal binary plus Linux, open source (MIT). Its rendering core `libghostty` is reused by cmux, Kero, rootshell, [Wortel](https://wortel.sh/) and [Graftty](https://github.com/btucker/graftty)
+- **[Ghostty](https://ghostty.org/)** — GPU-accelerated terminal in Zig with platform-native UI, ligatures and image protocol support; macOS 13+ as a universal binary plus Linux, open source (MIT). Its rendering core `libghostty` is reused by Rex, cmux, Kero, rootshell, [Wortel](https://wortel.sh/) and [Graftty](https://github.com/btucker/graftty)
 - **[iTerm2](https://iterm2.com/)** — long-standing Terminal replacement with split panes, search, autocomplete, paste history and deep customization; version 3.7 (September 2026) added tab groups, a companion iOS app and a [Claude Code integration](https://iterm2.com/claude-code-integration.html), on top of built-in [AI chat](https://iterm2.com/documentation-ai-chat.html) with configurable OpenAI-compatible providers (Ollama, OpenRouter, z.ai, Qwen, MiniMax); macOS 13+, open source
 - **[Kitty](https://sw.kovidgoyal.net/kitty/)** — GPU-accelerated terminal with ligatures, image support and a tiling window system; highly configurable via a plain-text config, open source (GPL-3.0), macOS 12+
 - **[Alacritty](https://alacritty.org/)** — minimal OpenGL-accelerated terminal in Rust focused purely on performance and simplicity, leaving tabs and splits to a multiplexer; cross-platform, open source (Apache-2.0)

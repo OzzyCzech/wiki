@@ -2,7 +2,7 @@
 title: Markdown editors
 description: Markdown and plain-text editors for macOS, from distraction-free writing apps to full knowledge bases.
 created: 2020-10-12
-updated: 2026-11-27
+updated: 2026-12-18
 _width: normal
 ---
 Markdown-focused writing and note apps for macOS.
@@ -28,6 +28,8 @@ Markdown-focused writing and note apps for macOS.
 - **[Logseq](https://logseq.com/)** — privacy-first, open-source knowledge base with outliner-style note-taking and bi-directional links; version 2.0 (DB version, beta) stores graphs in a local SQLite database, while the original Markdown/Org-mode file-based app continues as [Logseq OG](https://github.com/logseq/og)
 
 ### 📝 Note centric
+
+Quick-capture notepads are listed in [Note taking](../note-taking).
 
 - **[Bear](https://bear.app/)** — polished Markdown editor for Mac and iOS with tags and iCloud sync
 - **[FSNotes](https://fsnot.es/)** — fast note manager supporting GitHub Flavored Markdown, TextBundle, iCloud sync, [[wikilinks]], Mermaid, MathJax, tags, and optional Git versioning

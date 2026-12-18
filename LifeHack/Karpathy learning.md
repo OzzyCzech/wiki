@@ -5,6 +5,8 @@ created: 2026-12-18
 updated: 2026-12-18
 ---
 
+Andrej Karpathy's advice on how to learn, collected from his tweets and his podcast interviews with Dwarkesh Patel and Lex Fridman. Most points keep his own words.
+
 ## Choose effort over fun
 
 - “Learning is not supposed to be fun.”
@@ -76,3 +78,13 @@ updated: 2026-12-18
 
 - “Pre-AGI education is useful. Post-AGI education is fun.”
 - “You’ll go to school like you go to the gym.”
+
+## Sources
+
+- [on shortification of "learning"](https://x.com/karpathy/status/1756380066580455557) — Karpathy's post from February 2024: effort over fun, entertainment versus learning, veggie straws, long-form study
+- [How to become expert at thing](https://x.com/karpathy/status/1325154823856033793) — tweet from November 2020: learning on demand, teaching in your own words, comparing yourself to younger you
+- [Reading a book is not learning](https://x.com/karpathy/status/1018544870112165888) — tweet from July 2018
+- [Textbooks over books](https://x.com/karpathy/status/1031266180240093184) — tweet from August 2018
+- [Predict before you absorb](https://x.com/karpathy/status/904807765931024384) — tweet from September 2017
+- [Andrej Karpathy — AGI is still a decade away](https://www.dwarkesh.com/p/andrej-karpathy) — Dwarkesh Podcast, October 2025: building from scratch, the Korean tutor, ramps to knowledge, eurekas per second, post-AGI education
+- [Lex Fridman Podcast #333](https://lexfridman.com/andrej-karpathy/) — October 2022, advice for beginners: 10,000 hours and focusing on how much you do

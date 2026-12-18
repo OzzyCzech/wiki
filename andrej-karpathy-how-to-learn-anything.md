@@ -1,4 +1,9 @@
-# Andrej Karpathy on how to learn anything
+---
+title: Andrej Karpathy on how to learn anything
+description: Andrej Karpathy's advice on learning — effort over entertainment, project-driven depth, building from scratch, teaching and counting hours.
+created: 2026-12-18
+updated: 2026-12-18
+---
 
 ## Choose effort over fun
 

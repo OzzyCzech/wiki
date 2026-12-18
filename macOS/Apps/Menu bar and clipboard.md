@@ -2,7 +2,7 @@
 title: Menu bar and clipboard
 description: macOS menu bar management tools, window managers, clipboard history managers, and text selection action bars.
 created: 2026-04-01
-updated: 2026-11-26
+updated: 2026-12-18
 ---
 
 Apps for managing the macOS menu bar, controlling window layout, tracking clipboard history, and running quick actions on selected text.
@@ -20,6 +20,7 @@ Apps for managing the macOS menu bar, controlling window layout, tracking clipbo
 - **[Dozer](https://github.com/Mortennn/Dozer)** — hides selected menu bar icons to keep the menu bar uncluttered
 - **[yabai](https://github.com/asmvik/yabai)** — scriptable tiling window manager that automatically arranges windows using binary space partitioning
 - **[AeroSpace](https://github.com/nikitabobko/AeroSpace)** — i3-inspired tiling window manager with keyboard-driven workspaces
+- **[Spaceman](https://anoma.ly/spaceman/)** — free automatic tiling window manager with ten keyboard-controlled workspaces, multi-display support, app and window-title rules, and three-finger workspace switching (macOS 14+, Apple Silicon; `brew install --cask anomalyco/tap/spaceman`)
 - **[Amethyst](https://github.com/ianyh/Amethyst)** — automatic tiling window manager inspired by xmonad
 - **[Loop](https://github.com/MrKai77/Loop)** — moves and resizes windows through a radial menu or keyboard shortcuts
 - **[AltTab](https://github.com/lwouis/alt-tab-macos)** — Windows-style Alt-Tab switching between individual application windows

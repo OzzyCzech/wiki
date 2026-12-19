@@ -2,7 +2,7 @@
 title: Claude Code
 description: AI coding agent by Anthropic — commands, skills, plugins, persistent context, and settings.
 created: 2025-01-01
-updated: 2026-11-21
+updated: 2026-12-19
 sidebar:
   order: 1
 ---
@@ -27,7 +27,7 @@ Built-in commands control the session. Skills use prompts to guide Claude throug
 | `/usage` | Show usage and limits |
 | `/fast` | Toggle fast mode when available |
 | `/plugin` | Manage plugins |
-| `/schedule` | Manage cloud routines |
+| `/schedule` | Manage cloud scheduled tasks (formerly routines) |
 
 ## Skills
 
@@ -35,19 +35,22 @@ Skills are instruction packages with a `SKILL.md` entry point, optionally accomp
 
 | Bundled skill | Description |
 | --- | --- |
-| `/code-review` | Review changes for correctness bugs |
+| `/code-review` | Review changes for correctness bugs; alias `/review` |
 | `/simplify` | Find and apply cleanup improvements |
 | `/loop` | Repeat a prompt while the session stays open |
 | `/claude-api` | Load guidance for Claude API projects |
 | `/update-config` | Edit settings from a described change |
+| `/batch` | Split a large change into parallel subagents in worktrees |
+| `/doctor` | Diagnose installation, settings, and `CLAUDE.md` problems |
+| `/debug` | Turn on debug logging and troubleshoot the session |
 
-`/commit`, `/rebase`, and `/review-pr` are not standard entries in the current command reference. They may be supplied by your own skills or plugins. Use `/code-review` for the documented review workflow. `/schedule` runs cloud routines; `/loop` depends on the local session remaining open.
+`/commit`, `/rebase`, and `/review-pr` are not standard entries in the current command reference; `/review` is now an alias of `/code-review`. They may be supplied by your own skills or plugins. Use `/code-review` for the documented review workflow. `/schedule` runs cloud scheduled tasks; `/loop` depends on the local session remaining open.
 
 ## Context files
 
-Persistent instructions can come from `CLAUDE.md`, `.claude/CLAUDE.md`, user-level `~/.claude/CLAUDE.md`, and `.claude/rules/`. Auto memory keeps learned preferences and notes separately; its `MEMORY.md` index is loaded at startup, with detailed files read on demand.
+Persistent instructions can come from `CLAUDE.md`, `.claude/CLAUDE.md`, user-level `~/.claude/CLAUDE.md`, and `.claude/rules/`. Auto memory keeps learned preferences and notes separately; the first 200 lines or 25 KB of its `MEMORY.md` index load at startup, with detailed files read on demand.
 
-Claude Code v2.1.277 and later can also load `AGENTS.md`. By default this happens when no `CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or its parents. Check `/context` to see what loaded.
+Claude Code v2.1.277 and later can also load `AGENTS.md`. By default this happens when no `CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or its parents. The **Project instructions** setting in `/config` can switch to reading both, only `CLAUDE.md`, or only managed instructions. Check `/context` to see what loaded.
 
 The following is an optional organization pattern for additional context files. Names such as `persona.md` and `lessons.md` have no special loading behavior: import them with `@persona.md` in `CLAUDE.md`, or ask Claude to read them when needed.
 
@@ -107,9 +110,9 @@ To add another account, log into Claude Code with it and run `cswap add` again. 
 
 ## Sources
 
-Official documentation checked on 2026-10-09:
+Official documentation checked on 2026-12-19:
 
 - [Commands](https://code.claude.com/docs/en/commands) — built-in commands and bundled skills.
 - [Skills](https://code.claude.com/docs/en/skills) — skill structure, locations, and invocation.
-- [Memory](https://code.claude.com/docs/en/memory) — instruction loading, imports, rules, and auto memory.
+- [Memory](https://code.claude.com/docs/en/memory) — instruction loading, `AGENTS.md`, imports, rules, and auto memory limits.
 - [Settings](https://code.claude.com/docs/en/settings) — scopes and precedence.

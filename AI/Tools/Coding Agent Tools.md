@@ -2,24 +2,24 @@
 title: Coding Agent Tools
 description: Přehled prostředí pro AI coding agenty se zaměřením na Orca, T3 Code, Herdr, cmux a Rex.
 created: 2026-04-06
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 Prostředí pro práci s více AI coding agenty: paralelní úkoly, přehled o jejich stavu a kontrola změn. Některá přidělují úkolům samostatné Git worktrees, jiná se soustředí na terminály a vzdálené sessions. Worktree odděluje pracovní kopie kódu; samo o sobě není bezpečnostní sandbox.
 
 ## Orca
 
-[Orca](https://www.onorca.dev/) spojuje agenty, terminály, Git a prohlížeč do jednoho vývojového prostředí.
+[Orca](https://orca.dev/) spojuje agenty, terminály, Git a prohlížeč do jednoho vývojového prostředí.
 
 - **Paralelní práce:** každý úkol má vlastní Git worktree; stejný problém lze zadat více agentům a porovnat výsledky. Funguje s Claude Code, Codexem i dalšími CLI agenty a jejich stávajícími předplatnými.
-- **Kontrola výstupu:** diffy s komentáři pro agenta, vestavěný prohlížeč a režim pro výběr UI prvku včetně HTML a stylů. CLI umožňuje agentům řídit prostředí, prohlížeč i desktopové aplikace a plánovat automatizace.
+- **Kontrola výstupu:** diffy s komentáři pro agenta, vestavěný prohlížeč a režim pro výběr UI prvku včetně HTML a stylů. CLI umožňuje agentům řídit prostředí, prohlížeč i desktopové aplikace a plánovat automatizace. Orca Bots přebírají úkoly ze Slacku, Linearu nebo GitHubu.
 - **Dostupnost:** macOS, Windows a Linux; vzdálený běh přes SSH či vlastní server, mobilní doprovod pro iOS a Android. Zdarma, open source (MIT).
 
 ```bash
-brew install --cask stablyai/orca/orca
+brew install --cask stablyai/orca/orca  # plný název; samotné orca je jiný cask
 ```
 
-[Dokumentace](https://api.onorca.dev/docs)
+[Instalace](https://orca.dev/docs/install) · [dokumentace](https://orca.dev/docs)
 
 ## T3 Code
 
@@ -52,11 +52,14 @@ Původní [Herdr TUI](https://herdr.dev/tui) zůstává samostatným programem s
 
 - **Přehled:** vertikální taby zobrazují větev, adresář a porty; panely a notifikace upozorňují na agenty čekající na vstup. Spustí libovolného terminálového agenta.
 - **Automatizace:** CLI a socket API pro panely, čtení terminálu i ovládání vestavěného prohlížeče. Podporuje zobrazení týmů agentů v samostatných panelech a vzdálené workspaces přes SSH.
-- **Dostupnost:** zdarma, open source (GPL). Obnovuje rozložení a historii terminálů; iOS doprovod je v betě s předběžným přístupem přes cmux Pro.
+- **Dostupnost:** macOS 14+; zdarma, open source (GPL-3.0-or-later, serverové služby pod BSL 1.1). Obnovuje rozložení a historii terminálů; iOS doprovod je v betě s předběžným přístupem přes cmux Pro, který chystá i cloudové stroje.
 
 ```bash
+brew tap manaflow-ai/cmux
 brew install --cask cmux
 ```
+
+[README na GitHubu](https://github.com/manaflow-ai/cmux)
 
 ## Rex
 

@@ -2,12 +2,12 @@
 title: AI Providers
 description: Významní poskytovatelé inference pro open-weight modely, API gatewaye a velké cloudy — hosting, ceny, kompatibilita API a data residency.
 created: 2026-06-05
-updated: 2026-10-09
+updated: 2026-12-19
 ---
 
 Výběr významných služeb pro inference open-weight modelů (Llama, Qwen, Gemma, DeepSeek, gpt-oss). **Přímý host** provozuje modely; **gateway** sjednocuje API a směruje požadavky k dalším poskytovatelům. Některé služby nabízejí i proprietární modely.
 
-Ověřeno k **9. 10. 2026**. U tokenových cen je pořadí **vstup/výstup za 1M tokenů v USD**. Katalogy i ceny se mění; OpenAI-kompatibilní API obvykle znamená Chat Completions, nikoli automaticky podporu všech funkcí OpenAI API.
+Ověřeno k **19. 12. 2026**. U tokenových cen je pořadí **vstup/výstup za 1M tokenů v USD**. Katalogy i ceny se mění; OpenAI-kompatibilní API obvykle znamená Chat Completions, nikoli automaticky podporu všech funkcí OpenAI API.
 
 ## Přímí poskytovatelé inference
 
@@ -25,7 +25,7 @@ Host open-weight modelů s důrazem na produkční provoz a evropskou infrastruk
 
 - Serverless API, dedikované GPU endpointy a fine-tuning; textové, obrazové i další modely.
 - [OpenAI-kompatibilní API](https://docs.together.ai/docs/inference/openai-compatibility) pro snadné přepnutí klienta.
-- Llama 3.3 70B: **$1.04/$1.04** podle [ceníku](https://www.together.ai/pricing); cenu vždy vztáhnout ke konkrétní variantě modelu a režimu služby.
+- Serverless katalog se v roce 2026 zúžil; Llama 3.3 70B v něm už není (zůstává pro fine-tuning). Například DeepSeek V4.1 Flash: **$0.30/$1.20**, Spot varianty levněji. [Zdroj: serverless modely](https://docs.together.ai/docs/serverless/models.md), [ceník](https://www.together.ai/pricing).
 
 ### [Fireworks AI](https://fireworks.ai/inference)
 
@@ -49,7 +49,7 @@ Inference na specializovaných LPU akcelerátorech, zaměřená na rychlé gener
 
 - Kandidát pro interaktivní chat, hlasové aplikace a agentní smyčky citlivé na rychlost odpovědi. [Zdroj: LPU a modality](https://console.groq.com/landing/hackathon).
 - [API je převážně OpenAI-kompatibilní](https://console.groq.com/docs/openai), ale některé parametry nejsou podporované.
-- Ověřit konkrétní [modely](https://console.groq.com/docs/models) a [rate limits](https://console.groq.com/docs/rate-limits); rychlost hardwaru sama nezaručuje dostupnou kapacitu.
+- Produkční modely zahrnují Llama 3.1 8B, Llama 3.3 70B, gpt-oss 20B/120B a Whisper; ověřit aktuální [modely](https://console.groq.com/docs/models) a [rate limits](https://console.groq.com/docs/rate-limits); rychlost hardwaru sama nezaručuje dostupnou kapacitu.
 
 ### [Cerebras Inference](https://inference-docs.cerebras.ai/)
 
@@ -90,8 +90,8 @@ Jedno API pro open-weight i proprietární modely od mnoha poskytovatelů.
 Gateway s jednotným klíčem, účtováním a přehledem spotřeby; přirozená integrace s Vercel AI SDK.
 
 - Podporuje OpenAI Chat Completions, Responses i Anthropic Messages; automatický fallback a [řízení poskytovatelů](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options).
-- Tokeny za ceníkovou cenu poskytovatele **bez přirážky**, včetně BYOK v placeném režimu. Některé doplňkové funkce a zpracování plateb mohou mít další poplatky.
-- Free tier: **$5 měsíčně** pro vybrané modely; po zakoupení kreditů přechází účet na placený režim a měsíční free kredit končí. [Zdroj: ceník](https://vercel.com/docs/ai-gateway/pricing).
+- Tokeny za ceníkovou cenu poskytovatele **bez přirážky** a bez platformního poplatku. BYOK vyžaduje zakoupené kredity; doplňky jako týmový ZDR, omezení poskytovatelů či regionální endpoint (+5 %) se účtují zvlášť, i u BYOK.
+- Free tier: měsíční kredit pro podmnožinu modelů s nižšími rate limity; po zakoupení kreditů přechází účet na placený režim a měsíční free kredit končí. [Zdroj: ceník](https://vercel.com/docs/ai-gateway/pricing).
 
 ### [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/index)
 
@@ -107,7 +107,7 @@ Významné zejména při existující cloudové infrastruktuře, požadavcích n
 
 - **[Amazon Bedrock](https://aws.amazon.com/bedrock/)** — spravované open-weight i proprietární modely v AWS. Nabízí také OpenAI-kompatibilní endpointy; podporu modelu a API ověřit v [tabulce dostupnosti endpointů](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html).
 - **[Microsoft Foundry / Azure](https://learn.microsoft.com/en-us/azure/ai-foundry/)** — katalog modelů a spravované nasazení v Azure. OpenAI SDK podporuje také Foundry Models prodávané Azure přes Chat Completions; API se liší podle nabídky. [Zdroj: SDK a endpointy](https://learn.microsoft.com/azure/ai-foundry/how-to/develop/sdk-overview).
-- **[Google Cloud Model Garden](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models)** — nabídka známá z Vertex AI, nyní v dokumentaci Gemini Enterprise Agent Platform. Spravované modely jako služba i vlastní nasazení open-weight modelů; u vlastního deploymentu se platí výpočetní prostředky. [Zdroj: katalog a režimy nasazení](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models).
+- **[Google Cloud Model Garden](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models)** — nabídka známá z Vertex AI, nyní v dokumentaci Gemini platform / Agent Platform. Spravované modely jako služba i vlastní nasazení open-weight modelů; u vlastního deploymentu se platí výpočetní prostředky. [Zdroj: katalog a režimy nasazení](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models).
 
 ## Jak vybírat
 
